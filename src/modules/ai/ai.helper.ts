@@ -1,16 +1,34 @@
-import { openai } from "../../configs/openai.ts";
+import { gemini }
+from "../../configs/gemini.ts";
 
-export const generateJsonResponse = async (
-  prompt: string
-) => {
-  const response =
-    await openai.responses.create({
-      model: "gpt-5",
-      input: prompt
-    });
+export const generateJsonResponse =
+  async (
+    prompt: string
+  ) => {
 
-  const content =
-    response.output_text;
+    const response =
+      await gemini.models.generateContent({
+        model:
+          "gemini-2.5-flash",
 
-  return JSON.parse(content);
-};
+        contents: prompt,
+
+        config: {
+          responseMimeType:
+            "application/json"
+        }
+      });
+
+    const text =
+      response.text;
+
+    if (!text) {
+      throw new Error(
+        "No response returned from Gemini"
+      );
+    }
+
+    return JSON.parse(
+      text
+    );
+  };

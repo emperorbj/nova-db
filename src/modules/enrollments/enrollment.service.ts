@@ -69,7 +69,7 @@ export const getMyEnrollments =
     })
       .populate(
         "courseId",
-        "title description thumbnail level category"
+        "title description thumbnail level category tags"
       )
       .sort({
         createdAt: -1

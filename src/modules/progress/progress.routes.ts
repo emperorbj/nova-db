@@ -13,14 +13,14 @@ const router = Router();
 router.get(
   "/progress/:courseId",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   getProgressHandler
 );
 
 router.patch(
   "/progress/topics/:topicId/complete",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   completeTopicHandler
 );
 

@@ -1,5 +1,5 @@
-import { openai }
-from "../../configs/openai.ts";
+import { gemini }
+from "../../configs/gemini.ts";
 
 import { generateJsonResponse }
 from "./ai.helper.ts";
@@ -103,43 +103,44 @@ Return ONLY JSON.
     );
   };
 
-export const generateImage =
-  async (
-    prompt: string
-  ) => {
-    const image =
-      await openai.images.generate({
-        model: "gpt-image-1",
-        prompt,
-        size: "1024x1024"
-      });
+export const generateImage = async (
+  prompt: string
+) => {
 
-    const base64 =
-      image.data?.[0]
-        ?.b64_json;
+  const response =
+    await gemini.models.generateContent({
+      model:
+        "gemini-2.5-flash-image",
+      contents: prompt,
+    });
 
-    if (!base64) {
-      throw new Error(
-        "Failed to generate image."
-      );
+  for (const part of
+    response.candidates?.[0]
+      ?.content?.parts || []) {
+
+    if (part.inlineData?.data) {
+
+      const buffer = Buffer.from(
+    part.inlineData.data,
+    "base64"
+  )
+
+
+      const uploaded: any =
+        await uploadAiImage(
+          buffer
+        );
+
+      return {
+        url:
+          uploaded.secure_url,
+        publicId:
+          uploaded.public_id
+      };
     }
+  }
 
-    const buffer =
-      Buffer.from(
-        base64,
-        "base64"
-      );
-
-    const uploaded: any =
-      await uploadAiImage(
-        buffer
-      );
-
-    return {
-      url:
-        uploaded.secure_url,
-
-      publicId:
-        uploaded.public_id
-    };
-  };
+  throw new Error(
+    "Image generation failed"
+  );
+};

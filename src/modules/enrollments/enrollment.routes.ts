@@ -14,21 +14,21 @@ const router = Router();
 router.post(
   "/enrollments/:courseId",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   enrollInCourseHandler
 );
 
 router.get(
   "/enrollments/me",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   getMyEnrollmentsHandler
 );
 
 router.get(
   "/enrollments/:courseId",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   getEnrollmentHandler
 );
 

@@ -14,7 +14,7 @@ const router = Router();
 router.post(
   "/quizzes/:quizId/submit",
   authenticate,
-  authorize("learner"),
+  authorize("learner","admin"),
   submitQuizHandler
 );
 

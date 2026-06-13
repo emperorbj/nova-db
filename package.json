@@ -6,13 +6,16 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "seed:admin": "tsx src/scripts/seed-admin.ts",
-    "dev": "node --env-file=.env --watch src/server.ts"
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "check:model": "tsx src/scripts/checkmodel.ts"
+
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@google/genai": "^2.8.0",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.10.0",
     "cookie-parser": "^1.4.7",
@@ -27,7 +30,6 @@
     "multer": "^2.1.1",
     "nodemailer": "^8.0.10",
     "nodemon": "^3.1.14",
-    "openai": "^6.42.0",
     "slugify": "^1.6.9"
   },
   "devDependencies": {
