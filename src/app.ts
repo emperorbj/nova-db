@@ -15,6 +15,8 @@ import quizAttemptRoutes from "./modules/quiz-attempts/quizAttempt.routes.ts";
 import uploadRoutes from "./modules/upload/upload.routes.ts";
 import chatRoutes from "./modules/chat/chat.routes.ts";
 import aiRoutes from "./modules/ai/ai.routes.ts";
+import profileRouter from "./modules/profile/profile.route.ts";
+
 const app = express();
 
 app.use(express.json());
@@ -37,4 +39,6 @@ app.use("/api/v1",quizAttemptRoutes);
 app.use("/api/v1",uploadRoutes);
 app.use("/api/v1/chat",chatRoutes);
 app.use("/api/v1/ai",aiRoutes);
+app.use("/api/v1", profileRouter);
+
 export default app;

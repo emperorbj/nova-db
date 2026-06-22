@@ -83,7 +83,9 @@ export const changeUserRole = async (userId: string,role: string,currentAdminId:
 
   const user = await User.findById(
     userId
-  );
+  ).select(
+    "-password"
+  )
 
   if (!user) {
     throw {
