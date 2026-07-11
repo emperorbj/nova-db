@@ -1,13 +1,6 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 interface SendEmailOptions {
   to: string;
@@ -15,15 +8,15 @@ interface SendEmailOptions {
   html: string;
 }
 
-export const sendEmail = async ({
-  to,
-  subject,
-  html
-}: SendEmailOptions) => {
-  await transporter.sendMail({
-    from: `"Nova LMS" <${process.env.EMAIL_USER}>`,
+export const sendEmail = async ({ to, subject, html }: SendEmailOptions) => {
+  const { error } = await resend.emails.send({
+    from: process.env.RESEND_FROM || "Nova LMS <onboarding@resend.dev>",
     to,
     subject,
     html
   });
+
+  if (error) {
+    throw error;
+  }
 };
