@@ -8,7 +8,6 @@
     "seed:admin": "tsx src/scripts/seed-admin.ts",
     "dev": "node --env-file=.env --watch src/server.ts",
     "check:model": "tsx src/scripts/checkmodel.ts"
-
   },
   "keywords": [],
   "author": "",
@@ -30,7 +29,9 @@
     "multer": "^2.1.1",
     "nodemailer": "^8.0.10",
     "nodemon": "^3.1.14",
-    "slugify": "^1.6.9"
+    "openai": "^6.46.0",
+    "slugify": "^1.6.9",
+    "socket.io": "^4.8.3"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

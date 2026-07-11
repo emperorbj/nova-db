@@ -36,7 +36,8 @@ export const registerUser = async (fullName: string, email: string, password: st
 
     const verificationUrl = `${process.env.CLIENT_URL}/verify-email?token=${verificationToken}`;
 
-    await sendEmail({
+    try {
+      await sendEmail({
       to: user.email,
 
       subject: "Verify Your Email",
@@ -78,7 +79,10 @@ export const registerUser = async (fullName: string, email: string, password: st
           </p>
         </div>
       `
-    });
+    })
+  } catch(emailError:any) {
+  console.error("Failed to send verification email:", emailError.code, emailError.message);
+  }
 
     return {
         id: user._id,

@@ -2,6 +2,7 @@ import slugify from "slugify";
 import mongoose from "mongoose";
 import { sendEmail } from "../../utils/sendEmail.ts";
 import { coursePublishedTemplate } from "../../utils/emailTemplate.ts";
+import { getIO } from "../../configs/socket.ts";
 
 import {
   Course,
@@ -180,6 +181,16 @@ export const getCourseById =
       role: "learner",
       isVerified: true
     }).select("email");
+
+  getIO().to("courses").emit("course:published", {
+  id: course._id,
+  title: course.title,
+  description: course.description,
+  thumbnail: course.thumbnail,
+  category: course.category,
+  tags: course.tags,
+  publishedAt: new Date()
+});
 
   await Promise.all(
     learners.map((learner: any) =>

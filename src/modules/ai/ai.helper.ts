@@ -1,34 +1,23 @@
-import { gemini }
-from "../../configs/gemini.ts";
+import { openai } from "../../configs/openai.ts";
 
-export const generateJsonResponse =
-  async (
-    prompt: string
-  ) => {
+export const generateJsonResponse = async (prompt: string) => {
+  const completion = await openai.chat.completions.create({
+    model: process.env.OPENAI_TEXT_MODEL || "gpt-5.2",
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "system",
+        content: "You always respond with valid JSON only. No markdown, no commentary."
+      },
+      { role: "user", content: prompt }
+    ]
+  });
 
-    const response =
-      await gemini.models.generateContent({
-        model:
-          "gemini-2.5-flash",
+  const text = completion.choices[0]?.message?.content;
 
-        contents: prompt,
+  if (!text) {
+    throw new Error("No response returned from OpenAI");
+  }
 
-        config: {
-          responseMimeType:
-            "application/json"
-        }
-      });
-
-    const text =
-      response.text;
-
-    if (!text) {
-      throw new Error(
-        "No response returned from Gemini"
-      );
-    }
-
-    return JSON.parse(
-      text
-    );
-  };
+  return JSON.parse(text);
+};
