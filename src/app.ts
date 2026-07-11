@@ -16,6 +16,7 @@ import uploadRoutes from "./modules/upload/upload.routes.ts";
 import chatRoutes from "./modules/chat/chat.routes.ts";
 import aiRoutes from "./modules/ai/ai.routes.ts";
 import profileRouter from "./modules/profile/profile.route.ts";
+import executeRoutes from "./modules/execute/execute.route.ts";
 
 const app = express();
 
@@ -40,5 +41,6 @@ app.use("/api/v1",uploadRoutes);
 app.use("/api/v1/chat",chatRoutes);
 app.use("/api/v1/ai",aiRoutes);
 app.use("/api/v1", profileRouter);
+app.use("/api/v1/execute", executeRoutes);
 
 export default app;
