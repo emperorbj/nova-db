@@ -13,7 +13,7 @@ const start = async () => {
   initSocket(server);
   console.log("Web socket connect")
 
-  app.listen(process.env.PORT, () => {
+  server.listen(process.env.PORT, () => {
     console.log(
       `Server running on ${process.env.PORT}`
     );
